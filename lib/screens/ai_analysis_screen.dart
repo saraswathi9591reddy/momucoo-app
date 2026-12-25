@@ -37,7 +37,7 @@ class _AIAnalysisScreenState extends State<AIAnalysisScreen> {
   Widget build(BuildContext context) {
     return ValueListenableBuilder<AppLanguage>(
       valueListenable: LocalizationService.currentLanguage,
-      builder: (context, _, __) {
+      builder: (context, _, _) {
         final L = LocalizationService.tr;
         final res = _result;
 
@@ -71,9 +71,9 @@ class _AIAnalysisScreenState extends State<AIAnalysisScreen> {
             Container(
               padding: const EdgeInsets.all(22),
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: const Color(0xFF0D0D0D),
                 borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: const Color(0xFFE5D4CE)),
+                border: Border.all(color: const Color(0xFF262626)),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,

@@ -203,7 +203,7 @@ class _KnowledgeHubScreenState extends State<KnowledgeHubScreen> {
   Widget build(BuildContext context) {
     return ValueListenableBuilder<AppLanguage>(
       valueListenable: LocalizationService.currentLanguage,
-      builder: (context, lang, __) {
+      builder: (context, lang, _) {
         final L = LocalizationService.tr;
 
         final categories = [
@@ -282,12 +282,12 @@ class _KnowledgeHubScreenState extends State<KnowledgeHubScreen> {
       margin: const EdgeInsets.only(bottom: 14),
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: const Color(0xFF0D0D0D),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFE5D4CE)),
+        border: Border.all(color: const Color(0xFF262626)),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.03),
+            color: Colors.black.withValues(alpha: 0.03),
             blurRadius: 8,
             offset: const Offset(0, 2),
           ),
@@ -387,7 +387,7 @@ class _KnowledgeHubScreenState extends State<KnowledgeHubScreen> {
                         Expanded(
                           child: Text(
                             point,
-                            style: const TextStyle(fontSize: 12.5, color: Color(0xFF374151)),
+                            style: const TextStyle(fontSize: 12.5, color: Color(0xFF262626)),
                           ),
                         ),
                       ],
@@ -409,7 +409,7 @@ class _KnowledgeHubScreenState extends State<KnowledgeHubScreen> {
                 topic.fullText,
                 style: const TextStyle(
                   fontSize: 13,
-                  color: Color(0xFF374151),
+                  color: Color(0xFF262626),
                   height: 1.55,
                 ),
               ),
@@ -422,7 +422,7 @@ class _KnowledgeHubScreenState extends State<KnowledgeHubScreen> {
             width: double.infinity,
             child: OutlinedButton(
               style: OutlinedButton.styleFrom(
-                side: const BorderSide(color: Color(0xFFE5D4CE)),
+                side: const BorderSide(color: Color(0xFF262626)),
                 backgroundColor: isExpanded ? const Color(0xFFF3F4F6) : Colors.white,
                 foregroundColor: isExpanded ? const Color(0xFF374151) : topic.color,
                 padding: const EdgeInsets.symmetric(vertical: 10),

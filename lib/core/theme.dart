@@ -1,80 +1,134 @@
 import 'package:flutter/material.dart';
 
-/// Colors taken from frontend/src/App.css.
+/// Pure-black dark theme palette for Momucoo.
 class AppColors {
-  static const primary = Color(0xFFD52F68); // .primary-btn
-  static const primaryDark = Color(0xFFB92355);
-  static const ink = Color(0xFF243F3B); // headings / dark text
-  static const inkSoft = Color(0xFF354340);
-  static const muted = Color(0xFF59625F);
-  static const grey = Color(0xFF777777);
-  static const accent = Color(0xFFD87854); // terracotta
-  static const accentDark = Color(0xFFC96443);
-  static const peach = Color(0xFFFFB58D);
-  static const peachBg = Color(0xFFFFF1E9);
-  static const cream = Color(0xFFFFFAF6);
-  static const border = Color(0xFFEADED7);
-  static const borderAlt = Color(0xFFDFD4CE);
-  static const success = Color(0xFF278052);
-  static const successBg = Color(0xFFE4F0EB);
-  static const warning = Color(0xFFB16F16);
+  static const primary = Color(0xFFE74C3C); // vibrant crimson accent
+  static const primaryDark = Color(0xFFC0392B);
+  static const ink = Color(0xFFFFFFFF); // primary headings / crisp white text
+  static const inkSoft = Color(0xFFD1D5DB); // secondary readable text
+  static const muted = Color(0xFF9CA3AF); // muted captions & labels
+  static const grey = Color(0xFF6B7280);
+  static const accent = Color(0xFFF87171); // soft crimson highlight
+  static const accentDark = Color(0xFFDC2626);
+  static const peach = Color(0xFFFCA5A5);
+  static const peachBg = Color(0xFF161616); // dark surface tint
+  static const cream = Color(0xFF000000); // pure black page background
+  static const border = Color(0xFF262626); // subtle dark border
+  static const borderAlt = Color(0xFF333333);
+  static const success = Color(0xFF22C55E);
+  static const successBg = Color(0xFF0B2415);
+  static const warning = Color(0xFFF59E0B);
 }
 
 class AppTheme {
-  /// Web uses Arial for body text and Georgia for display headings.
   static const bodyFont = 'Arial';
   static const displayFont = 'Georgia';
 
   static ThemeData light() {
     final base = ThemeData(
       useMaterial3: true,
-      colorScheme: ColorScheme.fromSeed(
-        seedColor: AppColors.primary,
+      brightness: Brightness.dark,
+      colorScheme: const ColorScheme.dark(
         primary: AppColors.primary,
+        onPrimary: Colors.white,
         secondary: AppColors.accent,
-        surface: Colors.white,
+        onSecondary: Colors.white,
+        surface: Color(0xFF0D0D0D),
+        onSurface: Colors.white,
+        error: Color(0xFFF87171),
       ),
-      scaffoldBackgroundColor: AppColors.cream,
+      scaffoldBackgroundColor: Colors.black,
+      canvasColor: const Color(0xFF0A0A0A),
       fontFamily: bodyFont,
     );
-    final radius = BorderRadius.circular(10);
+    final radius = BorderRadius.circular(12);
     return base.copyWith(
       textTheme: base.textTheme
           .apply(bodyColor: AppColors.ink, displayColor: AppColors.ink)
           .copyWith(
-            headlineLarge: const TextStyle(fontFamily: displayFont, fontSize: 32, fontWeight: FontWeight.w700, color: AppColors.ink),
-            headlineMedium: const TextStyle(fontFamily: displayFont, fontSize: 26, fontWeight: FontWeight.w700, color: AppColors.ink),
-            titleLarge: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: AppColors.ink),
+            headlineLarge: const TextStyle(
+              fontFamily: displayFont,
+              fontSize: 32,
+              fontWeight: FontWeight.w700,
+              color: Colors.white,
+            ),
+            headlineMedium: const TextStyle(
+              fontFamily: displayFont,
+              fontSize: 24,
+              fontWeight: FontWeight.w700,
+              color: Colors.white,
+            ),
+            titleLarge: const TextStyle(
+              fontSize: 20,
+              fontWeight: FontWeight.w700,
+              color: Colors.white,
+            ),
           ),
-      appBarTheme: const AppBarTheme(backgroundColor: Colors.white, foregroundColor: AppColors.ink, elevation: 0),
+      appBarTheme: const AppBarTheme(
+        backgroundColor: Color(0xFF0A0A0A),
+        foregroundColor: Colors.white,
+        elevation: 0,
+        surfaceTintColor: Colors.transparent,
+      ),
+      drawerTheme: const DrawerThemeData(
+        backgroundColor: Color(0xFF0A0A0A),
+        surfaceTintColor: Colors.transparent,
+      ),
+      dividerTheme: const DividerThemeData(color: AppColors.border),
+      listTileTheme: const ListTileThemeData(
+        iconColor: Color(0xFFD1D5DB),
+        textColor: Colors.white,
+      ),
+      chipTheme: base.chipTheme.copyWith(
+        backgroundColor: const Color(0xFF161616),
+        labelStyle: const TextStyle(color: Color(0xFFE5E7EB), fontSize: 12),
+        side: const BorderSide(color: AppColors.border),
+      ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
           backgroundColor: AppColors.primary,
           foregroundColor: Colors.white,
           padding: const EdgeInsets.all(15),
-          textStyle: const TextStyle(fontSize: 16),
+          textStyle: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
           shape: RoundedRectangleBorder(borderRadius: radius),
+          elevation: 0,
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
-          foregroundColor: AppColors.ink,
-          side: const BorderSide(color: AppColors.border),
+          foregroundColor: Colors.white,
+          side: const BorderSide(color: AppColors.borderAlt),
           padding: const EdgeInsets.all(15),
           shape: RoundedRectangleBorder(borderRadius: radius),
         ),
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: Colors.white,
-        border: OutlineInputBorder(borderRadius: radius, borderSide: const BorderSide(color: AppColors.border)),
-        enabledBorder: OutlineInputBorder(borderRadius: radius, borderSide: const BorderSide(color: AppColors.border)),
+        fillColor: const Color(0xFF161616),
+        hintStyle: const TextStyle(color: Color(0xFF6B7280)),
+        prefixIconColor: const Color(0xFF9CA3AF),
+        suffixIconColor: const Color(0xFF9CA3AF),
+        border: OutlineInputBorder(
+          borderRadius: radius,
+          borderSide: const BorderSide(color: AppColors.borderAlt),
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: radius,
+          borderSide: const BorderSide(color: AppColors.borderAlt),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: radius,
+          borderSide: const BorderSide(color: AppColors.primary, width: 1.5),
+        ),
       ),
       cardTheme: CardThemeData(
-        color: Colors.white,
+        color: const Color(0xFF0D0D0D),
         elevation: 0,
         margin: EdgeInsets.zero,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16), side: const BorderSide(color: AppColors.border)),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(18),
+          side: const BorderSide(color: AppColors.border),
+        ),
       ),
     );
   }

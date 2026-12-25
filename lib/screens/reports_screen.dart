@@ -30,7 +30,7 @@ class _ReportsScreenState extends State<ReportsScreen> {
   Widget build(BuildContext context) {
     return ValueListenableBuilder<AppLanguage>(
       valueListenable: LocalizationService.currentLanguage,
-      builder: (context, _, __) {
+      builder: (context, _, _) {
         final L = LocalizationService.tr;
         final s = AppStorage.instance;
         final cbc = s.readMap(StorageKeys.cbcData) ?? {};
@@ -48,9 +48,9 @@ class _ReportsScreenState extends State<ReportsScreen> {
             Container(
               padding: const EdgeInsets.all(20),
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: const Color(0xFF0D0D0D),
                 borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: const Color(0xFFE5D4CE)),
+                border: Border.all(color: const Color(0xFF262626)),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,

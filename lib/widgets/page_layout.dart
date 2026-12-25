@@ -65,7 +65,7 @@ class PageLayout extends StatelessWidget {
   Widget build(BuildContext context) {
     return ValueListenableBuilder<AppLanguage>(
       valueListenable: LocalizationService.currentLanguage,
-      builder: (context, _, __) {
+      builder: (context, _, _) {
         final pageIcon = _getPageIcon(title);
     final isEmergency = title.toLowerCase().contains('emergency') || title.contains('ತುರ್ತು') || title.contains('అత్యవసర') || title.contains('आपात');
     final nextScreen = activePath != null ? _getNextScreen(activePath!) : null;
@@ -90,23 +90,23 @@ class PageLayout extends StatelessWidget {
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                   colors: isEmergency
-                      ? [const Color(0xFFC0392B), const Color(0xFF962D22)]
+                      ? [const Color(0xFFC0392B), const Color(0xFF7A1C14)]
                       : [
-                          const Color(0xFFFFF7F5),
-                          const Color(0xFFFFF0EC),
-                          Colors.white,
+                          const Color(0xFF1F0C0E),
+                          const Color(0xFF120A0B),
+                          const Color(0xFF0D0D0D),
                         ],
                 ),
                 borderRadius: BorderRadius.circular(20),
                 border: Border.all(
-                  color: isEmergency ? const Color(0xFFE74C3C) : const Color(0xFFF6D8D0),
+                  color: isEmergency ? const Color(0xFFE74C3C) : const Color(0xFF3A1D20),
                   width: 1.2,
                 ),
                 boxShadow: [
                   BoxShadow(
                     color: isEmergency
-                        ? const Color(0xFFC0392B).withOpacity(0.25)
-                        : const Color(0xFFC0392B).withOpacity(0.06),
+                        ? const Color(0xFFC0392B).withValues(alpha: 0.35)
+                        : Colors.black.withValues(alpha: 0.5),
                     blurRadius: 16,
                     offset: const Offset(0, 4),
                   ),
@@ -123,8 +123,8 @@ class PageLayout extends StatelessWidget {
                           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                           decoration: BoxDecoration(
                             color: isEmergency
-                                ? Colors.white.withOpacity(0.2)
-                                : const Color(0xFFFDEDEC),
+                                ? Colors.white.withValues(alpha: 0.2)
+                                : const Color(0xFF2D1214),
                             borderRadius: BorderRadius.circular(20),
                           ),
                           child: Row(
@@ -134,7 +134,7 @@ class PageLayout extends StatelessWidget {
                                 width: 6,
                                 height: 6,
                                 decoration: BoxDecoration(
-                                  color: isEmergency ? Colors.white : AppColors.primary,
+                                  color: isEmergency ? Colors.white : AppColors.accent,
                                   shape: BoxShape.circle,
                                 ),
                               ),
@@ -145,7 +145,7 @@ class PageLayout extends StatelessWidget {
                                   fontSize: 10.5,
                                   letterSpacing: 1.0,
                                   fontWeight: FontWeight.w800,
-                                  color: isEmergency ? Colors.white : AppColors.primary,
+                                  color: isEmergency ? Colors.white : AppColors.accent,
                                 ),
                               ),
                             ],
@@ -154,10 +154,10 @@ class PageLayout extends StatelessWidget {
                         const SizedBox(height: 8),
                         Text(
                           displayTitle,
-                          style: TextStyle(
+                          style: const TextStyle(
                             fontSize: 22,
                             fontWeight: FontWeight.w800,
-                            color: isEmergency ? Colors.white : AppColors.ink,
+                            color: Colors.white,
                             letterSpacing: -0.4,
                           ),
                         ),
@@ -167,7 +167,7 @@ class PageLayout extends StatelessWidget {
                             displayDesc,
                             style: TextStyle(
                               fontSize: 13,
-                              color: isEmergency ? Colors.white70 : const Color(0xFF6B7280),
+                              color: isEmergency ? Colors.white70 : AppColors.muted,
                               height: 1.4,
                             ),
                           ),
@@ -182,18 +182,18 @@ class PageLayout extends StatelessWidget {
                     height: 48,
                     decoration: BoxDecoration(
                       color: isEmergency
-                          ? Colors.white.withOpacity(0.2)
-                          : const Color(0xFFFDEDEC),
+                          ? Colors.white.withValues(alpha: 0.2)
+                          : const Color(0xFF2D1214),
                       borderRadius: BorderRadius.circular(14),
                       border: Border.all(
                         color: isEmergency
-                            ? Colors.white.withOpacity(0.3)
-                            : const Color(0xFFFADBD8),
+                            ? Colors.white.withValues(alpha: 0.3)
+                            : const Color(0xFF4A1F22),
                       ),
                     ),
                     child: Icon(
                       pageIcon,
-                      color: isEmergency ? Colors.white : AppColors.primary,
+                      color: isEmergency ? Colors.white : AppColors.accent,
                       size: 24,
                     ),
                   ),
@@ -216,7 +216,7 @@ class PageLayout extends StatelessWidget {
                       padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 20),
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
                       elevation: 3,
-                      shadowColor: AppColors.primary.withOpacity(0.3),
+                      shadowColor: AppColors.primary.withValues(alpha: 0.3),
                     ),
                     onPressed: () => context.go(nextScreen.$2),
                     icon: Icon(nextScreen.$3, size: 20),

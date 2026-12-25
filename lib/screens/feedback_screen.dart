@@ -30,7 +30,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
   Widget build(BuildContext context) {
     return ValueListenableBuilder<AppLanguage>(
       valueListenable: LocalizationService.currentLanguage,
-      builder: (context, _, __) {
+      builder: (context, _, _) {
         final L = LocalizationService.tr;
 
         final categories = [
@@ -52,11 +52,11 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
                 constraints: const BoxConstraints(maxWidth: 640),
                 padding: const EdgeInsets.all(24),
                 decoration: BoxDecoration(
-                  color: Colors.white,
+                  color: const Color(0xFF0D0D0D),
                   borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: const Color(0xFFE5E7EB)),
+                  border: Border.all(color: const Color(0xFF262626)),
                   boxShadow: [
-                    BoxShadow(color: Colors.black.withOpacity(0.04), blurRadius: 8, offset: const Offset(0, 2)),
+                    BoxShadow(color: Colors.black.withValues(alpha: 0.04), blurRadius: 8, offset: const Offset(0, 2)),
                   ],
                 ),
                 child: _submitted
@@ -83,7 +83,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
                           const SizedBox(height: 24),
                           OutlinedButton(
                             style: OutlinedButton.styleFrom(
-                              side: const BorderSide(color: Color(0xFFD1D5DB)),
+                              side: const BorderSide(color: Color(0xFF333333)),
                               padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
                               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
                             ),
@@ -118,11 +118,11 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
                             ],
                           ),
                           const SizedBox(height: 24),
-                          const Divider(color: Color(0xFFE5E7EB)),
+                          const Divider(color: Color(0xFF262626)),
                           const SizedBox(height: 20),
 
                           // Star Rating
-                          Text(L('rate_experience'), style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: Color(0xFF374151))),
+                          Text(L('rate_experience'), style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: Color(0xFF262626))),
                           const SizedBox(height: 8),
                           Row(
                             children: [
@@ -142,14 +142,14 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
                           const SizedBox(height: 20),
 
                           // Category
-                          Text(L('what_is_this_about'), style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: Color(0xFF374151))),
+                          Text(L('what_is_this_about'), style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: Color(0xFF262626))),
                           const SizedBox(height: 8),
                           DropdownButtonFormField<int>(
-                            value: _categoryIndex,
+                            initialValue: _categoryIndex,
                             decoration: InputDecoration(
                               contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-                              border: OutlineInputBorder(borderRadius: BorderRadius.circular(8), borderSide: const BorderSide(color: Color(0xFFD1D5DB))),
-                              enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(8), borderSide: const BorderSide(color: Color(0xFFD1D5DB))),
+                              border: OutlineInputBorder(borderRadius: BorderRadius.circular(8), borderSide: const BorderSide(color: Color(0xFF333333))),
+                              enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(8), borderSide: const BorderSide(color: Color(0xFF333333))),
                             ),
                             isExpanded: true,
                             items: List.generate(
@@ -161,7 +161,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
                           const SizedBox(height: 20),
 
                           // Comments
-                          Text(L('your_comments'), style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: Color(0xFF374151))),
+                          Text(L('your_comments'), style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: Color(0xFF262626))),
                           const SizedBox(height: 8),
                           TextField(
                             controller: _commentController,
@@ -170,8 +170,8 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
                               hintText: L('comment_placeholder'),
                               hintStyle: const TextStyle(color: Color(0xFF9CA3AF), fontSize: 14),
                               contentPadding: const EdgeInsets.all(14),
-                              border: OutlineInputBorder(borderRadius: BorderRadius.circular(8), borderSide: const BorderSide(color: Color(0xFFD1D5DB))),
-                              enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(8), borderSide: const BorderSide(color: Color(0xFFD1D5DB))),
+                              border: OutlineInputBorder(borderRadius: BorderRadius.circular(8), borderSide: const BorderSide(color: Color(0xFF333333))),
+                              enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(8), borderSide: const BorderSide(color: Color(0xFF333333))),
                             ),
                           ),
                           const SizedBox(height: 24),

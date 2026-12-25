@@ -29,38 +29,56 @@ class _SavedReminder {
   final bool enabled;
 
   _SavedReminder copyWith({bool? enabled}) => _SavedReminder(
-        id: id,
-        text: text,
-        hour: hour,
-        minute: minute,
-        enabled: enabled ?? this.enabled,
-      );
+    id: id,
+    text: text,
+    hour: hour,
+    minute: minute,
+    enabled: enabled ?? this.enabled,
+  );
 
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'text': text,
-        'hour': hour,
-        'minute': minute,
-        'enabled': enabled,
-      };
+    'id': id,
+    'text': text,
+    'hour': hour,
+    'minute': minute,
+    'enabled': enabled,
+  };
 
   static _SavedReminder fromJson(Map<String, dynamic> m) => _SavedReminder(
-        id: (m['id'] as num).toInt(),
-        text: (m['text'] ?? '').toString(),
-        hour: (m['hour'] as num?)?.toInt() ?? 17,
-        minute: (m['minute'] as num?)?.toInt() ?? 0,
-        enabled: m['enabled'] as bool? ?? true,
-      );
+    id: (m['id'] as num).toInt(),
+    text: (m['text'] ?? '').toString(),
+    hour: (m['hour'] as num?)?.toInt() ?? 17,
+    minute: (m['minute'] as num?)?.toInt() ?? 0,
+    enabled: m['enabled'] as bool? ?? true,
+  );
 
   String format12h(BuildContext context) =>
       TimeOfDay(hour: hour, minute: minute).format(context);
 }
 
 List<_SavedReminder> _defaultReminders() => const [
-      _SavedReminder(id: 2001, text: 'Take iron supplement', hour: 17, minute: 0, enabled: true),
-      _SavedReminder(id: 2002, text: 'Drink a glass of water', hour: 11, minute: 0, enabled: true),
-      _SavedReminder(id: 2003, text: 'Prepare for doctor consultation', hour: 9, minute: 0, enabled: false),
-    ];
+  _SavedReminder(
+    id: 2001,
+    text: 'Take iron supplement',
+    hour: 17,
+    minute: 0,
+    enabled: true,
+  ),
+  _SavedReminder(
+    id: 2002,
+    text: 'Drink a glass of water',
+    hour: 11,
+    minute: 0,
+    enabled: true,
+  ),
+  _SavedReminder(
+    id: 2003,
+    text: 'Prepare for doctor consultation',
+    hour: 9,
+    minute: 0,
+    enabled: false,
+  ),
+];
 
 /// Fully localized Reminders screen backed by real Android AlarmClock + Sound + Voice TTS.
 class RemindersScreen extends StatefulWidget {
@@ -96,7 +114,10 @@ class _RemindersScreenState extends State<RemindersScreen> {
       try {
         final decoded = jsonDecode(raw) as List<dynamic>;
         final loaded = decoded
-            .map((e) => _SavedReminder.fromJson(Map<String, dynamic>.from(e as Map)))
+            .map(
+              (e) =>
+                  _SavedReminder.fromJson(Map<String, dynamic>.from(e as Map)),
+            )
             .toList();
         if (mounted) {
           setState(() => _items = loaded);
@@ -125,7 +146,9 @@ class _RemindersScreenState extends State<RemindersScreen> {
     final lower = raw.toLowerCase();
     if (lower == 'take iron supplement') return L('rem_take_iron');
     if (lower == 'drink a glass of water') return L('rem_drink_water');
-    if (lower == 'prepare for doctor consultation') return L('rem_doctor_consult');
+    if (lower == 'prepare for doctor consultation') {
+      return L('rem_doctor_consult');
+    }
     return raw;
   }
 
@@ -152,7 +175,12 @@ class _RemindersScreenState extends State<RemindersScreen> {
   }
 
   /// Instagram / iOS style sliding top push banner inside the app.
-  void _showTopPopup(String title, String body, {String timeLabel = 'now', bool showStop = false}) {
+  void _showTopPopup(
+    String title,
+    String body, {
+    String timeLabel = 'now',
+    bool showStop = false,
+  }) {
     if (!mounted) return;
     HapticFeedback.heavyImpact();
     _removeBanner();
@@ -188,18 +216,19 @@ class _RemindersScreenState extends State<RemindersScreen> {
     if (updated.enabled) {
       await AlarmService.requestPermissions();
       final next = await _scheduleNative(updated);
-      final countdown = next != null ? ' (${AlarmService.formatCountdown(next)})' : '';
+      if (!mounted) return;
+      final countdown = next != null
+          ? ' (${AlarmService.formatCountdown(next)})'
+          : '';
+      final timeLabel = updated.format12h(context);
       _showTopPopup(
-        '⏰ ${L('reminder_set')} (${updated.format12h(context)})',
+        '⏰ ${L('reminder_set')} ($timeLabel)',
         '${L('you_should')}: $displayText$countdown',
-        timeLabel: updated.format12h(context),
+        timeLabel: timeLabel,
       );
     } else {
       await AlarmService.cancelAlarm(updated.id);
-      _showTopPopup(
-        L('alarm_off'),
-        displayText,
-      );
+      _showTopPopup(L('alarm_off'), displayText);
     }
   }
 
@@ -223,7 +252,7 @@ class _RemindersScreenState extends State<RemindersScreen> {
               colorScheme: const ColorScheme.light(
                 primary: AppColors.primary,
                 onPrimary: Colors.white,
-                surface: Colors.white,
+                surface: Color(0xFF0D0D0D),
                 onSurface: AppColors.ink,
               ),
             ),
@@ -236,14 +265,23 @@ class _RemindersScreenState extends State<RemindersScreen> {
   }
 
   Widget _quickTimeChip(String label, TimeOfDay time, String emoji) {
-    final isSelected = _selectedTime.hour == time.hour && _selectedTime.minute == time.minute;
+    final isSelected =
+        _selectedTime.hour == time.hour && _selectedTime.minute == time.minute;
     return ChoiceChip(
       avatar: Text(emoji, style: const TextStyle(fontSize: 12)),
-      label: Text(label, style: TextStyle(fontSize: 11, fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500)),
+      label: Text(
+        label,
+        style: TextStyle(
+          fontSize: 11,
+          fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
+        ),
+      ),
       selected: isSelected,
-      selectedColor: AppColors.primary.withOpacity(0.18),
-      backgroundColor: Colors.grey.shade100,
-      side: BorderSide(color: isSelected ? AppColors.primary : AppColors.border),
+      selectedColor: AppColors.primary.withValues(alpha: 0.18),
+      backgroundColor: const Color(0xFF1A1A1A),
+      side: BorderSide(
+        color: isSelected ? AppColors.primary : AppColors.border,
+      ),
       onSelected: (_) {
         HapticFeedback.selectionClick();
         setState(() => _selectedTime = time);
@@ -278,8 +316,11 @@ class _RemindersScreenState extends State<RemindersScreen> {
     await _persist();
 
     final scheduledAt = await _scheduleNative(newItem);
+    if (!mounted) return;
     final timeStr = newItem.format12h(context);
-    final countdown = scheduledAt != null ? ' (${AlarmService.formatCountdown(scheduledAt)})' : '';
+    final countdown = scheduledAt != null
+        ? ' (${AlarmService.formatCountdown(scheduledAt)})'
+        : '';
 
     _showTopPopup(
       '⏰ ${L('reminder_set')} ($timeStr)',
@@ -288,7 +329,11 @@ class _RemindersScreenState extends State<RemindersScreen> {
     );
   }
 
-  Future<void> _testAlarmNow({String? customTitle, String? customBody, int id = 9999}) async {
+  Future<void> _testAlarmNow({
+    String? customTitle,
+    String? customBody,
+    int id = 9999,
+  }) async {
     final L = LocalizationService.tr;
     await AlarmService.requestPermissions();
     final title = customTitle ?? '⏰ ${L('reminder_test_title')}';
@@ -312,6 +357,7 @@ class _RemindersScreenState extends State<RemindersScreen> {
       body: body,
       seconds: 10,
     );
+    if (!mounted) return;
     final timeStr = target != null
         ? TimeOfDay(hour: target.hour, minute: target.minute).format(context)
         : '10s';
@@ -328,7 +374,7 @@ class _RemindersScreenState extends State<RemindersScreen> {
   Widget build(BuildContext context) {
     return ValueListenableBuilder<AppLanguage>(
       valueListenable: LocalizationService.currentLanguage,
-      builder: (context, _, __) {
+      builder: (context, _, _) {
         final L = LocalizationService.tr;
         return PageLayout(
           title: L('daily_care_reminders'),
@@ -352,10 +398,13 @@ class _RemindersScreenState extends State<RemindersScreen> {
                         width: 44,
                         height: 44,
                         decoration: BoxDecoration(
-                          color: Colors.white,
+                          color: const Color(0xFF0D0D0D),
                           borderRadius: BorderRadius.circular(12),
                         ),
-                        child: const Icon(Icons.alarm_on_rounded, color: AppColors.primary),
+                        child: const Icon(
+                          Icons.alarm_on_rounded,
+                          color: AppColors.primary,
+                        ),
                       ),
                       const SizedBox(width: 12),
                       Expanded(
@@ -364,11 +413,18 @@ class _RemindersScreenState extends State<RemindersScreen> {
                           children: [
                             Text(
                               L('live_notifications'),
-                              style: const TextStyle(fontWeight: FontWeight.w700, color: AppColors.ink, fontSize: 14),
+                              style: const TextStyle(
+                                fontWeight: FontWeight.w700,
+                                color: AppColors.ink,
+                                fontSize: 14,
+                              ),
                             ),
                             Text(
                               L('alarm_rings_note'),
-                              style: const TextStyle(color: AppColors.inkSoft, fontSize: 12),
+                              style: const TextStyle(
+                                color: AppColors.inkSoft,
+                                fontSize: 12,
+                              ),
                             ),
                           ],
                         ),
@@ -381,14 +437,25 @@ class _RemindersScreenState extends State<RemindersScreen> {
                       Expanded(
                         child: ElevatedButton.icon(
                           onPressed: () => _testAlarmNow(),
-                          icon: const Icon(Icons.notifications_active, size: 16),
+                          icon: const Icon(
+                            Icons.notifications_active,
+                            size: 16,
+                          ),
                           style: ElevatedButton.styleFrom(
                             backgroundColor: AppColors.primary,
                             foregroundColor: Colors.white,
                             padding: const EdgeInsets.symmetric(vertical: 10),
-                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(8),
+                            ),
                           ),
-                          label: Text(L('test_alert'), style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600)),
+                          label: Text(
+                            L('test_alert'),
+                            style: const TextStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
                         ),
                       ),
                       const SizedBox(width: 8),
@@ -400,9 +467,17 @@ class _RemindersScreenState extends State<RemindersScreen> {
                             foregroundColor: AppColors.primary,
                             side: const BorderSide(color: AppColors.primary),
                             padding: const EdgeInsets.symmetric(vertical: 10),
-                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(8),
+                            ),
                           ),
-                          label: Text(L('test_in_10s'), style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600)),
+                          label: Text(
+                            L('test_in_10s'),
+                            style: const TextStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
                         ),
                       ),
                     ],
@@ -416,7 +491,13 @@ class _RemindersScreenState extends State<RemindersScreen> {
                         _removeBanner();
                       },
                       icon: const Icon(Icons.volume_off_rounded, size: 16),
-                      label: Text(L('stop_alarm'), style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600)),
+                      label: Text(
+                        L('stop_alarm'),
+                        style: const TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
                     ),
                   ),
                 ],
@@ -427,14 +508,21 @@ class _RemindersScreenState extends State<RemindersScreen> {
             Container(
               padding: const EdgeInsets.all(18),
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: const Color(0xFF0D0D0D),
                 borderRadius: BorderRadius.circular(16),
                 border: Border.all(color: AppColors.border),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(L('add_new_reminder'), style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15, color: AppColors.ink)),
+                  Text(
+                    L('add_new_reminder'),
+                    style: const TextStyle(
+                      fontWeight: FontWeight.w700,
+                      fontSize: 15,
+                      color: AppColors.ink,
+                    ),
+                  ),
                   const SizedBox(height: 12),
                   TextField(
                     controller: _textCtrl,
@@ -442,8 +530,14 @@ class _RemindersScreenState extends State<RemindersScreen> {
                       hintText: L('reminder_placeholder'),
                       filled: true,
                       fillColor: AppColors.peachBg,
-                      border: OutlineInputBorder(borderRadius: BorderRadius.circular(8), borderSide: const BorderSide(color: AppColors.border)),
-                      enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(8), borderSide: const BorderSide(color: AppColors.border)),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(8),
+                        borderSide: const BorderSide(color: AppColors.border),
+                      ),
+                      enabledBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(8),
+                        borderSide: const BorderSide(color: AppColors.border),
+                      ),
                     ),
                   ),
                   const SizedBox(height: 10),
@@ -452,17 +546,41 @@ class _RemindersScreenState extends State<RemindersScreen> {
                     scrollDirection: Axis.horizontal,
                     child: Row(
                       children: [
-                        _quickTimeChip('08:00 AM', const TimeOfDay(hour: 8, minute: 0), '🌅'),
+                        _quickTimeChip(
+                          '08:00 AM',
+                          const TimeOfDay(hour: 8, minute: 0),
+                          '🌅',
+                        ),
                         const SizedBox(width: 6),
-                        _quickTimeChip('11:00 AM', const TimeOfDay(hour: 11, minute: 0), '💧'),
+                        _quickTimeChip(
+                          '11:00 AM',
+                          const TimeOfDay(hour: 11, minute: 0),
+                          '💧',
+                        ),
                         const SizedBox(width: 6),
-                        _quickTimeChip('02:00 PM', const TimeOfDay(hour: 14, minute: 0), '🍱'),
+                        _quickTimeChip(
+                          '02:00 PM',
+                          const TimeOfDay(hour: 14, minute: 0),
+                          '🍱',
+                        ),
                         const SizedBox(width: 6),
-                        _quickTimeChip('05:00 PM', const TimeOfDay(hour: 17, minute: 0), '💊'),
+                        _quickTimeChip(
+                          '05:00 PM',
+                          const TimeOfDay(hour: 17, minute: 0),
+                          '💊',
+                        ),
                         const SizedBox(width: 6),
-                        _quickTimeChip('06:00 PM', const TimeOfDay(hour: 18, minute: 0), '💊'),
+                        _quickTimeChip(
+                          '06:00 PM',
+                          const TimeOfDay(hour: 18, minute: 0),
+                          '💊',
+                        ),
                         const SizedBox(width: 6),
-                        _quickTimeChip('09:00 PM', const TimeOfDay(hour: 21, minute: 0), '🌙'),
+                        _quickTimeChip(
+                          '09:00 PM',
+                          const TimeOfDay(hour: 21, minute: 0),
+                          '🌙',
+                        ),
                       ],
                     ),
                   ),
@@ -473,10 +591,14 @@ class _RemindersScreenState extends State<RemindersScreen> {
                         child: OutlinedButton.icon(
                           onPressed: _pickTime,
                           icon: const Icon(Icons.access_time, size: 16),
-                          label: Text('${L('time')}: ${_selectedTime.format(context)}'),
+                          label: Text(
+                            '${L('time')}: ${_selectedTime.format(context)}',
+                          ),
                           style: OutlinedButton.styleFrom(
                             padding: const EdgeInsets.symmetric(vertical: 12),
-                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(8),
+                            ),
                           ),
                         ),
                       ),
@@ -486,8 +608,13 @@ class _RemindersScreenState extends State<RemindersScreen> {
                         style: ElevatedButton.styleFrom(
                           backgroundColor: AppColors.primary,
                           foregroundColor: Colors.white,
-                          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
-                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 20,
+                            vertical: 14,
+                          ),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(8),
+                          ),
                         ),
                         child: Text(L('add_and_set')),
                       ),
@@ -507,23 +634,30 @@ class _RemindersScreenState extends State<RemindersScreen> {
                     Container(
                       margin: const EdgeInsets.only(bottom: 10),
                       decoration: BoxDecoration(
-                        color: _items[i].enabled ? AppColors.successBg : Colors.white,
+                        color: _items[i].enabled
+                            ? AppColors.successBg
+                            : const Color(0xFF0D0D0D),
                         borderRadius: BorderRadius.circular(12),
                         border: Border.all(
-                          color: _items[i].enabled ? AppColors.success : AppColors.border,
+                          color: _items[i].enabled
+                              ? AppColors.success
+                              : AppColors.border,
                           width: 1.5,
                         ),
                       ),
                       child: Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 10,
+                          vertical: 10,
+                        ),
                         child: Row(
                           children: [
                             Switch(
                               value: _items[i].enabled,
-                              activeColor: AppColors.success,
+                              activeThumbColor: AppColors.success,
                               onChanged: (_) => _toggle(i),
                             ),
-                            const SizedBox(width: 6),
+                            const SizedBox(width: 4),
                             Expanded(
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -531,29 +665,51 @@ class _RemindersScreenState extends State<RemindersScreen> {
                                   Text(
                                     _getLocalizedTaskText(_items[i].text, L),
                                     style: TextStyle(
-                                      fontWeight: _items[i].enabled ? FontWeight.w700 : FontWeight.w500,
-                                      color: _items[i].enabled ? AppColors.ink : AppColors.inkSoft,
+                                      fontWeight: _items[i].enabled
+                                          ? FontWeight.w700
+                                          : FontWeight.w500,
+                                      color: _items[i].enabled
+                                          ? AppColors.ink
+                                          : AppColors.inkSoft,
                                       fontSize: 14,
                                     ),
                                   ),
                                   const SizedBox(height: 4),
-                                  Row(
+                                  Wrap(
+                                    spacing: 6,
+                                    runSpacing: 4,
+                                    crossAxisAlignment:
+                                        WrapCrossAlignment.center,
                                     children: [
                                       Text(
                                         _items[i].format12h(context),
-                                        style: const TextStyle(color: AppColors.muted, fontSize: 12, fontWeight: FontWeight.w600),
+                                        style: const TextStyle(
+                                          color: AppColors.muted,
+                                          fontSize: 12,
+                                          fontWeight: FontWeight.w600,
+                                        ),
                                       ),
-                                      const SizedBox(width: 8),
                                       Container(
-                                        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                                        padding: const EdgeInsets.symmetric(
+                                          horizontal: 6,
+                                          vertical: 2,
+                                        ),
                                         decoration: BoxDecoration(
-                                          color: _items[i].enabled ? Colors.white : AppColors.peachBg,
-                                          borderRadius: BorderRadius.circular(4),
+                                          color: _items[i].enabled
+                                              ? const Color(0xFF141414)
+                                              : AppColors.peachBg,
+                                          borderRadius: BorderRadius.circular(
+                                            4,
+                                          ),
                                         ),
                                         child: Text(
-                                          _items[i].enabled ? L('alarm_on') : L('alarm_off'),
+                                          _items[i].enabled
+                                              ? L('alarm_on')
+                                              : L('alarm_off'),
                                           style: TextStyle(
-                                            color: _items[i].enabled ? AppColors.success : AppColors.muted,
+                                            color: _items[i].enabled
+                                                ? AppColors.success
+                                                : AppColors.muted,
                                             fontWeight: FontWeight.w700,
                                             fontSize: 10,
                                           ),
@@ -565,19 +721,32 @@ class _RemindersScreenState extends State<RemindersScreen> {
                               ),
                             ),
                             IconButton(
-                              icon: const Icon(Icons.notifications_active_outlined, size: 20),
+                              constraints: const BoxConstraints(),
+                              padding: const EdgeInsets.all(6),
+                              icon: const Icon(
+                                Icons.notifications_active_outlined,
+                                size: 20,
+                              ),
                               color: AppColors.primary,
                               tooltip: L('notify_now'),
                               onPressed: () {
-                                final display = _getLocalizedTaskText(_items[i].text, L);
+                                final display = _getLocalizedTaskText(
+                                  _items[i].text,
+                                  L,
+                                );
                                 _testAlarmNow(
                                   id: _items[i].id,
                                   customTitle: '⏰ $display',
-                                  customBody: _buildSpokenMessage(_items[i].text, L),
+                                  customBody: _buildSpokenMessage(
+                                    _items[i].text,
+                                    L,
+                                  ),
                                 );
                               },
                             ),
                             IconButton(
+                              constraints: const BoxConstraints(),
+                              padding: const EdgeInsets.all(6),
                               icon: const Icon(Icons.delete_outline, size: 20),
                               color: AppColors.muted,
                               tooltip: L('delete_reminder'),
@@ -691,7 +860,11 @@ class _InstagramTopBannerState extends State<_InstagramTopBanner>
                       ),
                       borderRadius: BorderRadius.circular(11),
                     ),
-                    child: const Icon(Icons.alarm_rounded, color: Colors.white, size: 22),
+                    child: const Icon(
+                      Icons.alarm_rounded,
+                      color: Colors.white,
+                      size: 22,
+                    ),
                   ),
                   const SizedBox(width: 12),
                   Expanded(
@@ -713,7 +886,10 @@ class _InstagramTopBannerState extends State<_InstagramTopBanner>
                             ),
                             Text(
                               widget.timeLabel,
-                              style: const TextStyle(color: Colors.white54, fontSize: 11),
+                              style: const TextStyle(
+                                color: Colors.white54,
+                                fontSize: 11,
+                              ),
                             ),
                           ],
                         ),
@@ -729,7 +905,10 @@ class _InstagramTopBannerState extends State<_InstagramTopBanner>
                         const SizedBox(height: 2),
                         Text(
                           widget.body,
-                          style: const TextStyle(color: Colors.white70, fontSize: 12.5),
+                          style: const TextStyle(
+                            color: Colors.white70,
+                            fontSize: 12.5,
+                          ),
                         ),
                         if (widget.showStop) ...[
                           const SizedBox(height: 8),
@@ -737,7 +916,10 @@ class _InstagramTopBannerState extends State<_InstagramTopBanner>
                             onTap: widget.onStop,
                             borderRadius: BorderRadius.circular(20),
                             child: Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 12,
+                                vertical: 5,
+                              ),
                               decoration: BoxDecoration(
                                 color: AppColors.primary,
                                 borderRadius: BorderRadius.circular(20),
@@ -759,7 +941,11 @@ class _InstagramTopBannerState extends State<_InstagramTopBanner>
                   const SizedBox(width: 6),
                   GestureDetector(
                     onTap: _dismiss,
-                    child: const Icon(Icons.close, color: Colors.white54, size: 18),
+                    child: const Icon(
+                      Icons.close,
+                      color: Colors.white54,
+                      size: 18,
+                    ),
                   ),
                 ],
               ),

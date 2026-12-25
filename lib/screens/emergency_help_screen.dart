@@ -30,7 +30,7 @@ class EmergencyHelpScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return ValueListenableBuilder<AppLanguage>(
       valueListenable: LocalizationService.currentLanguage,
-      builder: (context, _, __) {
+      builder: (context, _, _) {
         final L = LocalizationService.tr;
 
         final redFlags = [
@@ -55,7 +55,7 @@ class EmergencyHelpScreen extends StatelessWidget {
                 gradient: const LinearGradient(
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
-                  colors: [Color(0xFFFEF2F2), Color(0xFFFEE2E2)],
+                  colors: [Color(0xFF2B0B0E), Color(0xFF16080A)],
                 ),
                 borderRadius: BorderRadius.circular(16),
                 border: Border.all(color: const Color(0xFFEF4444), width: 2),
@@ -88,12 +88,12 @@ class EmergencyHelpScreen extends StatelessWidget {
                   const SizedBox(height: 10),
                   Text(
                     L('call_emergency_now'),
-                    style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800, color: Color(0xFF991B1B)),
+                    style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800, color: Colors.white),
                   ),
                   const SizedBox(height: 8),
                   Text(
                     L('emergency_banner_desc'),
-                    style: const TextStyle(fontSize: 13, color: Color(0xFF7F1D1D), height: 1.4),
+                    style: const TextStyle(fontSize: 13, color: Color(0xFFFCA5A5), height: 1.4),
                   ),
                   const SizedBox(height: 18),
                   Wrap(
@@ -131,9 +131,9 @@ class EmergencyHelpScreen extends StatelessWidget {
             Container(
               padding: const EdgeInsets.all(20),
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: const Color(0xFF0D0D0D),
                 borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: const Color(0xFFE5D4CE)),
+                border: Border.all(color: const Color(0xFF262626)),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -161,7 +161,7 @@ class EmergencyHelpScreen extends StatelessWidget {
                             margin: const EdgeInsets.only(top: 2),
                             width: 18,
                             height: 18,
-                            decoration: BoxDecoration(color: const Color(0xFFFDE8E6), borderRadius: BorderRadius.circular(4)),
+                            decoration: BoxDecoration(color: const Color(0xFF2D1214), borderRadius: BorderRadius.circular(4)),
                             child: const Center(child: Text('!', style: TextStyle(color: Color(0xFFC0392B), fontSize: 11, fontWeight: FontWeight.bold))),
                           ),
                           const SizedBox(width: 10),
@@ -177,9 +177,9 @@ class EmergencyHelpScreen extends StatelessWidget {
             Container(
               padding: const EdgeInsets.all(18),
               decoration: BoxDecoration(
-                color: const Color(0xFFFCF9F7),
+                color: const Color(0xFF161616),
                 borderRadius: BorderRadius.circular(14),
-                border: Border.all(color: const Color(0xFFE5D4CE)),
+                border: Border.all(color: const Color(0xFF262626)),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,

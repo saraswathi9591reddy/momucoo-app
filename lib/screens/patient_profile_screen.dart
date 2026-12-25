@@ -39,8 +39,9 @@ class _PatientProfileScreenState extends State<PatientProfileScreen> {
         _name = stored.name;
       }
       if (stored.bloodGroup.isNotEmpty) _bloodGroup = stored.bloodGroup;
-      if (stored.pregnancyWeek.isNotEmpty)
+      if (stored.pregnancyWeek.isNotEmpty) {
         _weekCtrl.text = stored.pregnancyWeek;
+      }
       if (stored.dueDate.isNotEmpty) _dueDateCtrl.text = stored.dueDate;
     }
   }
@@ -106,7 +107,7 @@ class _PatientProfileScreenState extends State<PatientProfileScreen> {
   Widget build(BuildContext context) {
     return ValueListenableBuilder<AppLanguage>(
       valueListenable: LocalizationService.currentLanguage,
-      builder: (context, _, __) {
+      builder: (context, _, _) {
         final L = LocalizationService.tr;
 
         return PageLayout(
@@ -151,9 +152,9 @@ class _PatientProfileScreenState extends State<PatientProfileScreen> {
             Container(
               padding: const EdgeInsets.all(20),
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: const Color(0xFF0D0D0D),
                 borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: const Color(0xFFE5D4CE)),
+                border: Border.all(color: const Color(0xFF262626)),
                 boxShadow: [
                   BoxShadow(
                     color: Colors.black.withValues(alpha: 0.03),
@@ -208,7 +209,7 @@ class _PatientProfileScreenState extends State<PatientProfileScreen> {
                                 vertical: 4,
                               ),
                               decoration: BoxDecoration(
-                                color: const Color(0xFFFDE8E6),
+                                color: const Color(0xFF2D1214),
                                 borderRadius: BorderRadius.circular(20),
                               ),
                               child: Text(
@@ -253,9 +254,9 @@ class _PatientProfileScreenState extends State<PatientProfileScreen> {
             Container(
               padding: const EdgeInsets.all(20),
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: const Color(0xFF0D0D0D),
                 borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: const Color(0xFFE5D4CE)),
+                border: Border.all(color: const Color(0xFF262626)),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -286,26 +287,26 @@ class _PatientProfileScreenState extends State<PatientProfileScreen> {
                     style: const TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.w600,
-                      color: Color(0xFF374151),
+                      color: Color(0xFF262626),
                     ),
                   ),
                   const SizedBox(height: 6),
                   DropdownButtonFormField<String>(
-                    value: _bloodGroup,
+                    initialValue: _bloodGroup,
                     decoration: InputDecoration(
                       contentPadding: const EdgeInsets.symmetric(
                         horizontal: 14,
                         vertical: 12,
                       ),
                       filled: true,
-                      fillColor: const Color(0xFFFCF9F7),
+                      fillColor: const Color(0xFF161616),
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(10),
-                        borderSide: const BorderSide(color: Color(0xFFE5D4CE)),
+                        borderSide: const BorderSide(color: Color(0xFF262626)),
                       ),
                       enabledBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(10),
-                        borderSide: const BorderSide(color: Color(0xFFE5D4CE)),
+                        borderSide: const BorderSide(color: Color(0xFF262626)),
                       ),
                     ),
                     items: ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-']
@@ -323,9 +324,9 @@ class _PatientProfileScreenState extends State<PatientProfileScreen> {
             Container(
               padding: const EdgeInsets.all(20),
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: const Color(0xFF0D0D0D),
                 borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: const Color(0xFFE5D4CE)),
+                border: Border.all(color: const Color(0xFF262626)),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -361,7 +362,7 @@ class _PatientProfileScreenState extends State<PatientProfileScreen> {
                       style: const TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w600,
-                        color: Color(0xFF374151),
+                        color: Color(0xFF262626),
                       ),
                     ),
                     const SizedBox(height: 6),
@@ -371,7 +372,7 @@ class _PatientProfileScreenState extends State<PatientProfileScreen> {
                       decoration: InputDecoration(
                         hintText: 'e.g. 35',
                         filled: true,
-                        fillColor: const Color(0xFFFCF9F7),
+                        fillColor: const Color(0xFF161616),
                         contentPadding: const EdgeInsets.symmetric(
                           horizontal: 14,
                           vertical: 12,
@@ -379,13 +380,13 @@ class _PatientProfileScreenState extends State<PatientProfileScreen> {
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(10),
                           borderSide: const BorderSide(
-                            color: Color(0xFFE5D4CE),
+                            color: Color(0xFF262626),
                           ),
                         ),
                         enabledBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(10),
                           borderSide: const BorderSide(
-                            color: Color(0xFFE5D4CE),
+                            color: Color(0xFF262626),
                           ),
                         ),
                       ),
@@ -396,7 +397,7 @@ class _PatientProfileScreenState extends State<PatientProfileScreen> {
                       style: const TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w600,
-                        color: Color(0xFF374151),
+                        color: Color(0xFF262626),
                       ),
                     ),
                     const SizedBox(height: 6),
@@ -409,9 +410,9 @@ class _PatientProfileScreenState extends State<PatientProfileScreen> {
                           vertical: 12,
                         ),
                         decoration: BoxDecoration(
-                          color: const Color(0xFFFCF9F7),
+                          color: const Color(0xFF161616),
                           borderRadius: BorderRadius.circular(10),
-                          border: Border.all(color: const Color(0xFFE5D4CE)),
+                          border: Border.all(color: const Color(0xFF262626)),
                         ),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -445,9 +446,9 @@ class _PatientProfileScreenState extends State<PatientProfileScreen> {
             Container(
               padding: const EdgeInsets.all(20),
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: const Color(0xFF0D0D0D),
                 borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: const Color(0xFFE5D4CE)),
+                border: Border.all(color: const Color(0xFF262626)),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -475,15 +476,15 @@ class _PatientProfileScreenState extends State<PatientProfileScreen> {
                     decoration: InputDecoration(
                       hintText: L('medical_history_placeholder'),
                       filled: true,
-                      fillColor: const Color(0xFFFCF9F7),
+                      fillColor: const Color(0xFF161616),
                       contentPadding: const EdgeInsets.all(12),
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(10),
-                        borderSide: const BorderSide(color: Color(0xFFE5D4CE)),
+                        borderSide: const BorderSide(color: Color(0xFF262626)),
                       ),
                       enabledBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(10),
-                        borderSide: const BorderSide(color: Color(0xFFE5D4CE)),
+                        borderSide: const BorderSide(color: Color(0xFF262626)),
                       ),
                     ),
                   ),
@@ -526,7 +527,7 @@ class _PatientProfileScreenState extends State<PatientProfileScreen> {
           style: const TextStyle(
             fontSize: 13,
             fontWeight: FontWeight.w600,
-            color: Color(0xFF374151),
+            color: Color(0xFF262626),
           ),
         ),
         const SizedBox(height: 6),
@@ -535,18 +536,18 @@ class _PatientProfileScreenState extends State<PatientProfileScreen> {
           onChanged: onChanged,
           decoration: InputDecoration(
             filled: true,
-            fillColor: const Color(0xFFFCF9F7),
+            fillColor: const Color(0xFF161616),
             contentPadding: const EdgeInsets.symmetric(
               horizontal: 14,
               vertical: 12,
             ),
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(10),
-              borderSide: const BorderSide(color: Color(0xFFE5D4CE)),
+              borderSide: const BorderSide(color: Color(0xFF262626)),
             ),
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(10),
-              borderSide: const BorderSide(color: Color(0xFFE5D4CE)),
+              borderSide: const BorderSide(color: Color(0xFF262626)),
             ),
           ),
         ),

@@ -105,8 +105,9 @@ class _CBCAnalysisScreenState extends State<CBCAnalysisScreen> {
         await _analyze();
       }
     } catch (_) {
-      if (mounted)
+      if (mounted) {
         setState(() => _reportStatus = LocalizationService.tr('cbc_cant_read'));
+      }
     } finally {
       if (mounted) setState(() => _reading = false);
     }
@@ -257,17 +258,17 @@ class _CBCAnalysisScreenState extends State<CBCAnalysisScreen> {
                           labelText: L(f.$2),
                           suffixText: f.$3,
                           filled: true,
-                          fillColor: const Color(0xFFFCF9F7),
+                          fillColor: const Color(0xFF161616),
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(10),
                             borderSide: const BorderSide(
-                              color: Color(0xFFE5D4CE),
+                              color: Color(0xFF262626),
                             ),
                           ),
                           enabledBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(10),
                             borderSide: const BorderSide(
-                              color: Color(0xFFE5D4CE),
+                              color: Color(0xFF262626),
                             ),
                           ),
                         ),

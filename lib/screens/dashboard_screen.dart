@@ -23,7 +23,7 @@ class DashboardScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return ValueListenableBuilder<AppLanguage>(
       valueListenable: LocalizationService.currentLanguage,
-      builder: (context, _, __) {
+      builder: (context, _, _) {
         final L = LocalizationService.tr;
         final s = AppStorage.instance;
         final profile = s.profileOr('saraswathi reddy');
@@ -132,7 +132,7 @@ class DashboardScreen extends StatelessWidget {
                 _statCard(
                   icon: Icons.water_drop_outlined,
                   iconColor: const Color(0xFFC0392B),
-                  iconBg: const Color(0xFFFDE8E6),
+                  iconBg: const Color(0xFF2D1214),
                   value: '$hbValue g/dL',
                   label: L('latest_hb'),
                 ),
@@ -164,9 +164,9 @@ class DashboardScreen extends StatelessWidget {
             Container(
               padding: const EdgeInsets.all(18),
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: const Color(0xFF0D0D0D),
                 borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: const Color(0xFFE5D4CE)),
+                border: Border.all(color: const Color(0xFF262626)),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -185,7 +185,7 @@ class DashboardScreen extends StatelessWidget {
                       Container(
                         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                         decoration: BoxDecoration(
-                          color: const Color(0xFFFDE8E6),
+                          color: const Color(0xFF2D1214),
                           borderRadius: BorderRadius.circular(20),
                         ),
                         child: Text(
@@ -295,9 +295,9 @@ class DashboardScreen extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: const Color(0xFF0D0D0D),
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: const Color(0xFFE5D4CE)),
+        border: Border.all(color: const Color(0xFF262626)),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
@@ -357,9 +357,9 @@ class DashboardScreen extends StatelessWidget {
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
           decoration: BoxDecoration(
-            color: const Color(0xFFFCF9F7),
+            color: const Color(0xFF141414),
             borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: const Color(0xFFE5D4CE)),
+            border: Border.all(color: const Color(0xFF262626)),
           ),
           child: Row(
             children: [
@@ -367,7 +367,7 @@ class DashboardScreen extends StatelessWidget {
                 width: 36,
                 height: 36,
                 decoration: BoxDecoration(
-                  color: const Color(0xFFFDE8E6),
+                  color: const Color(0xFF2D1214),
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Icon(icon, color: const Color(0xFFC0392B), size: 18),

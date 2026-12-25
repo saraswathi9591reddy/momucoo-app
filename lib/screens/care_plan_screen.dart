@@ -13,7 +13,7 @@ class CarePlanScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return ValueListenableBuilder<AppLanguage>(
       valueListenable: LocalizationService.currentLanguage,
-      builder: (context, _, __) {
+      builder: (context, _, _) {
         final L = LocalizationService.tr;
 
         return PageLayout(
@@ -72,7 +72,7 @@ class CarePlanScreen extends StatelessWidget {
       decoration: BoxDecoration(
         color: const Color(0xFFFFF9F7),
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: const Color(0xFFE5D4CE)),
+        border: Border.all(color: const Color(0xFF262626)),
       ),
       child: Row(
         children: [
@@ -110,9 +110,9 @@ class _CardWrapper extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: const Color(0xFF0D0D0D),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFE5E7EB)),
+        border: Border.all(color: const Color(0xFF262626)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
